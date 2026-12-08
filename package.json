@@ -1,0 +1,14 @@
+{
+  "name": "automated-lead-nurturing-email-trigger",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Disparador automático de correos informativos para leads con Google Apps Script (Sheets + Gmail).",
+  "author": "Carlos Joel Santiago Ormeño Mendívil",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node tests/run_tests.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

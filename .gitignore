@@ -1,0 +1,23 @@
+# Dependencias y entornos locales
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Fuentes locales para las herramientas de diseño (Poppins se descarga de Google Fonts)
+/fonts/
+
+# Configuración local de clasp (contiene el ID de tu script)
+.clasp.json
+.clasprc.json
+
+# Fotos originales y salidas de las herramientas
+tools/*.jpg
+tools/*.png
+/mi_foto_banner.jpg
+/banner_*.jpg
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

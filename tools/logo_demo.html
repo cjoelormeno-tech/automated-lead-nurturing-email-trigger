@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Logo ficticio "Universidad Demo" para la plantilla de ejemplo (marca inventada, sin relación con ninguna institución).
+     #logo-color → 500 × 139 px (se muestra a 250 × 70) · #logo-blanco → 360 × 100 px (se muestra a 180 × 50). Render a 2x. -->
+<html lang="es"><head><meta charset="UTF-8">
+<style>
+  @font-face { font-family: 'Poppins'; font-weight: 400; src: url('../fonts/Poppins-Regular.ttf'); }
+  @font-face { font-family: 'Poppins'; font-weight: 700; src: url('../fonts/Poppins-Bold.ttf'); }
+  html,body{margin:0;background:transparent;font-family:'Poppins',sans-serif}
+  .logo{display:flex;align-items:center;gap:12px;box-sizing:border-box}
+  #logo-color{width:250px;height:70px;padding:0 8px;color:#005058}
+  #logo-blanco{width:180px;height:50px;padding:0 4px;color:#FFFFFF;gap:9px;margin-top:20px}
+  .txt b{display:block;font-weight:700;line-height:1.05}
+  .txt span{display:block;font-weight:400;opacity:.85;letter-spacing:.4px;text-transform:uppercase}
+  #logo-color .txt b{font-size:22px} #logo-color .txt span{font-size:10.5px;margin-top:3px}
+  #logo-blanco .txt b{font-size:16px} #logo-blanco .txt span{font-size:7.6px;margin-top:2px}
+</style></head><body>
+<div class="logo" id="logo-color">
+  <svg width="46" height="52" viewBox="0 0 46 52"><path d="M23 2 L43 9 V25 C43 38 34 46 23 50 C12 46 3 38 3 25 V9 Z" fill="#005058"/>
+    <path d="M12 21 L23 15 L34 21 L23 27 Z" fill="#FFFFFF"/><path d="M16 24 V31 C16 33 20 35 23 35 C26 35 30 33 30 31 V24 L23 28 Z" fill="#FFFFFF"/>
+    <rect x="33" y="21" width="1.8" height="9" fill="#FFFFFF"/></svg>
+  <div class="txt"><b>Universidad Demo</b><span>Posgrado virtual</span></div>
+</div>
+<div class="logo" id="logo-blanco">
+  <svg width="33" height="37" viewBox="0 0 46 52"><path d="M23 2 L43 9 V25 C43 38 34 46 23 50 C12 46 3 38 3 25 V9 Z" fill="#FFFFFF"/>
+    <path d="M12 21 L23 15 L34 21 L23 27 Z" fill="#012A30"/><path d="M16 24 V31 C16 33 20 35 23 35 C26 35 30 33 30 31 V24 L23 28 Z" fill="#012A30"/>
+    <rect x="33" y="21" width="1.8" height="9" fill="#012A30"/></svg>
+  <div class="txt"><b>Universidad Demo</b><span>Posgrado virtual</span></div>
+</div>
+</body></html>

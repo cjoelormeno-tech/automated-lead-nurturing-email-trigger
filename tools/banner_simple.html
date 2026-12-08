@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+  Banner simple para la plantilla de ejemplo (se renderiza a 2x → 1300 × 560 px).
+  Fondo con degradado del color del programa, título en Poppins blanco e ícono 2D a la derecha.
+  Para otro programa: cambiar textos, colores y el ícono SVG.
+  Render: python3 tools/render.py tools/banner_simple.html '#banner' docs/img/banner_demo.png
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family: 'Poppins'; font-weight: 400; src: url('../fonts/Poppins-Regular.ttf'); }
+  @font-face { font-family: 'Poppins'; font-weight: 700; src: url('../fonts/Poppins-Bold.ttf'); }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  .banner {
+    position: relative; width: 650px; height: 280px; overflow: hidden;
+    background: linear-gradient(115deg, #02404A 0%, #005058 52%, #05596A 100%);
+    font-family: 'Poppins', sans-serif; color: #FFFFFF;
+  }
+  .banner svg.fondo { position: absolute; inset: 0; }
+  .texto { position: absolute; left: 40px; top: 50%; transform: translateY(-50%); }
+  .eyebrow { font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 0 10px 0; }
+  .titulo { font-weight: 700; font-size: 34px; line-height: 1.15; margin: 0; letter-spacing: -0.2px; }
+  .barra { width: 48px; height: 4px; border-radius: 2px; background: #47A6B5; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="banner" id="banner">
+  <svg class="fondo" width="650" height="280" viewBox="0 0 650 280" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="brillo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#118597" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#118597" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="puntos" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.1" fill="#FFFFFF" fill-opacity="0.09"/>
+      </pattern>
+      <linearGradient id="desvanecer" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+        <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="mascaraPuntos"><rect width="650" height="280" fill="url(#desvanecer)"/></mask>
+    </defs>
+    <rect width="650" height="280" fill="url(#puntos)" mask="url(#mascaraPuntos)"/>
+
+    <!-- Ícono 2D: gráfico de barras con tendencia -->
+    <g transform="translate(540,140)">
+      <circle r="150" fill="url(#brillo)"/>
+      <circle r="118" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1.5"/>
+      <circle r="96" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="4 7"/>
+      <circle r="76" fill="#066B7D" fill-opacity="0.65"/>
+      <circle r="76" fill="none" stroke="#47A6B5" stroke-opacity="0.55" stroke-width="2"/>
+      <rect x="-40" y="34" width="80" height="4" rx="2" fill="#D5EBEE"/>
+      <rect x="-34" y="8"   width="14" height="26" rx="3" fill="#FFFFFF"/>
+      <rect x="-14" y="-6"  width="14" height="40" rx="3" fill="#FFFFFF"/>
+      <rect x="6"   y="-18" width="14" height="52" rx="3" fill="#FFFFFF"/>
+      <rect x="26"  y="-32" width="14" height="66" rx="3" fill="#D5EBEE"/>
+      <path d="M -27 -10 L -7 -24 L 13 -32 L 33 -48" fill="none" stroke="#47A6B5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="33" cy="-48" r="5" fill="#47A6B5"/>
+    </g>
+  </svg>
+
+  <div class="texto">
+    <p class="eyebrow">Maestría 100% virtual</p>
+    <p class="titulo">Analítica de<br>Datos</p>
+    <div class="barra"></div>
+  </div>
+</div>
+</body>
+</html>
