@@ -5,9 +5,10 @@
  *  Config.gs: el ÚNICO archivo que se edita para ajustar parámetros
  *  o añadir programas (maestrías / carreras).
  *
- *  Configuración de DEMOSTRACIÓN con una institución ficticia
- *  ("Universidad Demo"). Reemplaza remitente, programas y plantillas
- *  por los de tu organización.
+ *  Configuración anonimizada de un caso real, en producción en una
+ *  universidad privada del Perú: la marca "Universidad Demo" reemplaza
+ *  a la de la institución. Para usarlo, reemplaza remitente, programas
+ *  y plantillas por los de tu organización.
  *  Autor: Carlos Joel Santiago Ormeño Mendívil · © 2026 Todos los derechos reservados.
  * ═══════════════════════════════════════════════════════════════════
  */

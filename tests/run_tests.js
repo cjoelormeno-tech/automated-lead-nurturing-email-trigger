@@ -1,4 +1,4 @@
-// Pruebas del disparador con datos 100% ficticios.  Ejecutar:  npm test
+// Pruebas del disparador con datos de prueba (ningún dato real de leads).  Ejecutar:  npm test
 const assert = require('assert');
 const { buildEnv, limaDate, display } = require('./harness');
 

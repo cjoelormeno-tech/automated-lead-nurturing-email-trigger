@@ -1,7 +1,7 @@
 // Arnés de pruebas: simula los servicios de Google Apps Script (SpreadsheetApp, MailApp,
 // LockService, CacheService, PropertiesService, Utilities, HtmlService, Session, ScriptApp)
 // y ejecuta src/Config.gs + src/Disparador.gs en un contexto aislado de Node.
-// Todos los datos de prueba son ficticios.
+// Los datos de prueba no corresponden a leads reales.
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');

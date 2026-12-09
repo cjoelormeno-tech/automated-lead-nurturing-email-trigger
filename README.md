@@ -11,14 +11,17 @@
 ![Gmail](https://img.shields.io/badge/Gmail-EA4335?logo=gmail&logoColor=white)
 ![HTML Email](https://img.shields.io/badge/HTML%2FCSS-email-E34F26?logo=html5&logoColor=white)
 ![Pruebas](https://img.shields.io/badge/pruebas-32%20OK-2E7D32)
+![Estado](https://img.shields.io/badge/estado-en%20producción-005058)
 
 > 🇪🇸 Español · [🇬🇧 English summary](#-english-summary)
+
+> 🏛️ **Caso real.** Implementado y en producción en el área de admisión del posgrado virtual de una **universidad privada del Perú**.
 
 ---
 
 ## El problema
 
-Un equipo de admisión de posgrado virtual registra leads todos los días en Google Sheets. Cada interesado debía recibir, lo antes posible, un correo con la información de **su** programa y las fechas de **su** convocatoria. Hacerlo a mano implicaba:
+El equipo de admisión del posgrado virtual de una universidad privada del Perú registra leads todos los días en Google Sheets. Cada interesado debía recibir, lo antes posible, un correo con la información de **su** programa y las fechas de **su** convocatoria. Hacerlo a mano implicaba:
 
 - demoras en la primera respuesta, justo cuando el interés del lead es más alto;
 - riesgo de enviar fechas de cierre o inicio de clases equivocadas;
@@ -36,6 +39,15 @@ Un motor en Apps Script que revisa la hoja cada 10 minutos y, **sin intervenció
 
 Una sola configuración atiende **varios programas** (maestrías, carreras), cada uno con su pestaña, plantilla y banner.
 
+## El resultado
+
+El sistema **pasó a producción con éxito** y hoy opera sin intervención del equipo:
+
+- cada lead nuevo recibe su correo personalizado **en menos de 10 minutos** desde su registro;
+- las fechas de cierre e inicio de clases salen siempre del calendario oficial de admisión;
+- el envío de correos informativos dejó de ser una tarea manual, y el equipo se enfoca en el seguimiento comercial y el cierre de matrículas;
+- sumar una nueva maestría solo requiere su plantilla, su banner y un bloque de configuración.
+
 <table>
   <tr>
     <td align="center"><b>Escritorio</b></td>
@@ -48,7 +60,7 @@ Una sola configuración atiende **varios programas** (maestrías, carreras), cad
 </table>
 
 <details>
-<summary>Ver el correo completo (datos y marca ficticios)</summary>
+<summary>Ver el correo completo (versión anonimizada)</summary>
 <p align="center"><img src="docs/img/preview-desktop.jpg" alt="Correo completo" width="560"></p>
 </details>
 
@@ -108,7 +120,7 @@ flowchart LR
 ├── src/                       ← Proyecto de Apps Script (vinculado a la hoja)
 │   ├── Config.gs              ← Único archivo a editar: remitente, reglas y PROGRAMAS
 │   ├── Disparador.gs          ← Motor, menú y activadores
-│   ├── MAD.html               ← Plantilla de ejemplo (programa ficticio)
+│   ├── MAD.html               ← Plantilla anonimizada (programa de ejemplo)
 │   ├── img_header_MAD.html    ← Banner del programa en base64 (cid:header)
 │   ├── img_logo.html          ← Logo a color (cid:logo)
 │   ├── img_logo_footer.html   ← Logo blanco del footer (cid:logoFooter)
@@ -116,7 +128,7 @@ flowchart LR
 │   └── appsscript.json        ← Manifiesto (zona horaria, runtime V8)
 ├── tests/                     ← Pruebas en Node con servicios de Apps Script simulados
 ├── tools/                     ← Generadores de banners, logos e íconos a 2x
-└── docs/img/                  ← Capturas y recursos de la demo
+└── docs/img/                  ← Capturas y recursos de la versión anonimizada
 ```
 
 ## Hoja de cálculo esperada
@@ -154,19 +166,21 @@ Marcadores disponibles en plantillas y asuntos: `[Nombres y Apellidos]`, `[Prime
 npm test
 ```
 
-Simulan `SpreadsheetApp`, `MailApp`, `LockService`, `CacheService`, `PropertiesService`, `Utilities`, `HtmlService`, `Session` y `ScriptApp` para cubrir: regla de envío, cruce con el calendario, personalización, imágenes, marcas, log y alertas, duplicados, límites y cuota, descuentos por periodo y varios programas. Todos los datos son ficticios.
+Simulan `SpreadsheetApp`, `MailApp`, `LockService`, `CacheService`, `PropertiesService`, `Utilities`, `HtmlService`, `Session` y `ScriptApp` para cubrir: regla de envío, cruce con el calendario, personalización, imágenes, marcas, log y alertas, duplicados, límites y cuota, descuentos por periodo y varios programas. Usan datos de prueba: ningún dato real de leads.
 
 ## Herramientas de diseño (`tools/`)
 
 - `banner_simple.html` y `banner_foto.py`: banners a 2x (1300 px) con título en Poppins, ya sea sobre un degradado o sobre una foto con capa de color vertical u horizontal.
-- `logo_demo.html`, `icono_chat.html`, `social_preview.html`: recursos de la demo.
+- `logo_demo.html`, `icono_chat.html`, `social_preview.html`: recursos de la versión anonimizada.
 - `render.py`: convierte cualquiera de estos HTML en PNG con Chrome sin interfaz.
 
-> La institución, los programas, los contactos y los datos de esta demo son **ficticios**. La versión en producción usa la misma arquitectura con plantillas y recursos propios de la organización, que no se publican.
+> **Caso real anonimizado.** El motor (`Disparador.gs`) es el mismo que opera en producción. Para proteger la identidad visual de la universidad y los datos personales de sus leads, en este repositorio la marca, los programas, los contactos y los datos se reemplazaron por una versión genérica ("Universidad Demo").
 
 ---
 
 ## 🇬🇧 English summary
+
+> 🏛️ **Real-world case.** Successfully deployed to production in the virtual graduate admissions office of a **private university in Peru**.
 
 **Automated Lead Nurturing Email Trigger** is a Google Apps Script engine that turns a Google Sheet of incoming leads into an automated, personalized email follow-up, with no manual step.
 
@@ -180,8 +194,9 @@ Every 10 minutes it picks **only** the rows whose *Control* and *Sent date* colu
 - Least privilege: `MailApp` and `@OnlyCurrentDoc`.
 - Email-client friendly: critical inline CSS, brand font baked into the banner, WCAG AA contrast.
 - 32 automated tests in Node with mocked Apps Script services (`npm test`).
+- In production: every new lead gets a personalized email within 10 minutes of being registered, with no manual step.
 
-The institution, programs and data in this repository are **fictional**. The production version uses the same architecture with the organization's own templates and assets, which are not published.
+This is an **anonymized real-world case**: the engine (`Disparador.gs`) is the one running in production, while the branding, programs, contacts and data were replaced with a generic version ("Universidad Demo") to protect the university's visual identity and its leads' personal data.
 
 ---
 
